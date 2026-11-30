@@ -1,0 +1,33 @@
+{
+  "namePrefix": "train-epoch-",
+  "image": "pytorch/pytorch:2.2.1-cuda12.1-cudnn8-runtime",
+  "command": ["python3"],
+  "args": ["train.py", "--epochs", "50"],
+  "env": {
+    "TORCH_OMP_NUM_THREADS": "8",
+    "MODEL_EXPORT_DIR": "/mnt/s3/models"
+  },
+  "volumes": {
+    "datasets": {
+      "bucket": "ml-training-artifacts",
+      "mountPath": "/mnt/s3",
+      "connection": "my-aws-s3",
+      "prefix": "checkpoints"
+    }
+  },
+  "resources": {
+    "cpu": 8,
+    "memory": "32Gi",
+    "storage": "100Gi",
+    "gpu": "24Gi"
+  },
+  "cloud": ["aws", "gcp"],
+  "region": ["americas"],
+  "maxRetries": 3,
+  "runAfter": "2026-11-25T02:00:00Z",
+  "labels": {
+    "environment": "production",
+    "team": "ml"
+  },
+  "tags": ["pytorch", "training", "epoch-50"]
+}

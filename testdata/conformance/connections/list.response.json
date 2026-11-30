@@ -1,0 +1,19 @@
+{
+  "connections": [
+    {
+      "name": "new-s3",
+      "type": "aws",
+      "auth_method": "static",
+      "region": "us-east-1"
+    },
+    {
+      "name": "gh-app",
+      "type": "github",
+      "auth_method": "github-app",
+      "installation_id": 12345
+    }
+  ],
+  "total": 2,
+  "offset": 0,
+  "limit": 50
+}

@@ -1,0 +1,14 @@
+{
+  "repositories": [
+    {
+      "type": "repository",
+      "id": "ecr:ml-images/train",
+      "name": "ml-images/train",
+      "connection_id": "0193c7e0-cccc-7e3a-9b1c-2d4f6a8b0c1d",
+      "connection_type": "aws",
+      "platform": "aws",
+      "provider_scope": "123456789012",
+      "metadata": {"region": "us-east-1", "repository_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/ml-images/train"}
+    }
+  ]
+}

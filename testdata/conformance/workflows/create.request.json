@@ -1,0 +1,24 @@
+{
+  "namePrefix": "nightly-etl-",
+  "templates": [
+    {
+      "name": "extract",
+      "job": {
+        "image": "python:3.13-slim",
+        "command": ["python"],
+        "args": ["extract.py"]
+      }
+    },
+    {
+      "name": "load",
+      "job": {
+        "image": "python:3.13-slim",
+        "command": ["python"],
+        "args": ["load.py", "--shard", "{{item}}"],
+        "resources": {"cpu": 2, "memory": "8Gi"}
+      },
+      "dependencies": ["extract"],
+      "withItems": [1, 2, 3]
+    }
+  ]
+}

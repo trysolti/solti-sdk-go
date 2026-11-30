@@ -1,0 +1,9 @@
+{
+  "detail": [
+    {
+      "loc": ["body", "resources", "storage"],
+      "msg": "Input should be a valid integer or quantity string",
+      "type": "quantity_type"
+    }
+  ]
+}

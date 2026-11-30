@@ -1,0 +1,24 @@
+{
+  "virtual_machine_pools": [
+    {
+      "type": "vm-pool",
+      "id": "aws:account:123456789012",
+      "name": "AWS Account 123456789012",
+      "connection_id": "0193c7e0-cccc-7e3a-9b1c-2d4f6a8b0c1d",
+      "connection_type": "aws",
+      "platform": "aws",
+      "provider_scope": "123456789012",
+      "metadata": {}
+    },
+    {
+      "type": "vm-pool",
+      "id": "platform:serverless-pool",
+      "name": "Solti Serverless Pool",
+      "connection_id": "",
+      "connection_type": "aws",
+      "platform": "aws",
+      "provider_scope": "platform",
+      "metadata": {"regions": ["us-east-1", "us-west-2"], "friendly_name": "Solti Serverless Pool"}
+    }
+  ]
+}

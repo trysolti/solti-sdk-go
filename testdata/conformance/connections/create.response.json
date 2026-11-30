@@ -1,0 +1,8 @@
+{
+  "name": "new-s3",
+  "type": "aws",
+  "auth_method": "static",
+  "access_key_id": "<redacted>",
+  "secret_access_key": "<redacted>",
+  "region": "us-east-1"
+}

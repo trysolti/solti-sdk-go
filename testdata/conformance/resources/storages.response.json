@@ -1,0 +1,24 @@
+{
+  "storages": [
+    {
+      "type": "storage",
+      "id": "aws:ml-training-artifacts",
+      "name": "ml-training-artifacts",
+      "connection_id": "0193c7e0-cccc-7e3a-9b1c-2d4f6a8b0c1d",
+      "connection_type": "aws",
+      "platform": "aws",
+      "provider_scope": "123456789012",
+      "metadata": {"region": "us-east-1"}
+    },
+    {
+      "type": "storage",
+      "id": "r2:backup-bucket",
+      "name": "backup-bucket",
+      "connection_id": "0193c7e0-dddd-7e3a-9b1c-2d4f6a8b0c1d",
+      "connection_type": "r2",
+      "platform": "r2",
+      "provider_scope": "b7e2f3a1c9d8",
+      "metadata": {"account_id": "b7e2f3a1c9d8"}
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "workflows": [
+    {
+      "id": "0193c7b0-1111-7e3a-9b1c-2d4f6a8b0c1d",
+      "organization_id": "org-38749",
+      "project_id": "proj-38749-db30",
+      "name": "nightly-etl-m2p4",
+      "status": "running",
+      "error_message": null,
+      "cronjob_name": "nightly-etl",
+      "created_at": "2026-11-19T02:00:00Z",
+      "updated_at": "2026-11-19T02:00:30Z",
+      "ended_at": null,
+      "node_count": 4,
+      "nodes": [],
+      "estimated_cost": null,
+      "actual_cost": null,
+      "ondemand_cost": null
+    }
+  ],
+  "total": 1,
+  "offset": 0,
+  "limit": 50
+}

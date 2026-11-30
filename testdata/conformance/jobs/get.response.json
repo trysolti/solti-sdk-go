@@ -1,0 +1,59 @@
+{
+  "id": "0193c7a2-7f42-7e3a-9b1c-2d4f6a8b0c1d",
+  "organization_id": "org-38749",
+  "project_id": "proj-38749-db30",
+  "name": "train-epoch-x7k9",
+  "namePrefix": "train-epoch-",
+  "status": "running",
+  "credentials_status": "injected",
+  "vm_status": "provisioned",
+  "image": "pytorch/pytorch:2.2.1-cuda12.1-cudnn8-runtime",
+  "command": ["python3"],
+  "args": ["train.py", "--epochs", "50"],
+  "env": {
+    "TORCH_OMP_NUM_THREADS": "8",
+    "MODEL_EXPORT_DIR": "<redacted>"
+  },
+  "volumes": [
+    {
+      "bucket": "ml-training-artifacts",
+      "mountPath": "/mnt/s3",
+      "connection": "my-aws-s3",
+      "prefix": "checkpoints"
+    }
+  ],
+  "resources": {
+    "cpu": 8,
+    "memory": "32Gi",
+    "storage": "100Gi",
+    "gpu": "24Gi"
+  },
+  "cloud": ["aws", "gcp"],
+  "region": ["americas"],
+  "labels": {
+    "environment": "production",
+    "team": "ml"
+  },
+  "tags": ["pytorch", "training", "epoch-50"],
+  "retry_count": 0,
+  "max_retries": 3,
+  "selected_provider": "aws",
+  "selected_region": "us-east-1",
+  "selected_instance_type": "g6.xlarge",
+  "vm_instance_id": "i-0abc123def456",
+  "ip_address": "203.0.113.10",
+  "estimated_cost": 1.24,
+  "actual_cost": null,
+  "ondemand_cost": null,
+  "created_at": "2026-11-19T08:30:00Z",
+  "updated_at": "2026-11-19T08:33:12Z",
+  "last_heartbeat_at": "2026-11-19T08:33:10Z",
+  "started_at": "2026-11-19T08:31:02Z",
+  "ended_at": null,
+  "timeout_seconds": 3600,
+  "run_after": null,
+  "error_message": null,
+  "routing": "serverless",
+  "queueReason": null,
+  "instanceClass": "M"
+}

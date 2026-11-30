@@ -1,0 +1,23 @@
+{
+  "name": "nightly-backup",
+  "cron_spec": "0 2 * * *",
+  "job_definition": {
+    "image": "alpine:latest",
+    "command": ["sh"],
+    "args": ["-c", "backup.sh"],
+    "env": {"BACKUP_TARGET": "/mnt/s3"},
+    "volumes": {
+      "backups": {
+        "bucket": "backup-bucket",
+        "mountPath": "/mnt/s3"
+      }
+    },
+    "resources": {"cpu": 1, "memory": "4Gi"},
+    "cloud": ["aws"],
+    "region": ["us-east-1"],
+    "maxRetries": 1,
+    "labels": {"team": "infra"},
+    "tags": ["backup"]
+  },
+  "is_active": true
+}
