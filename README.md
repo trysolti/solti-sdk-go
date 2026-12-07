@@ -82,6 +82,7 @@ per-project wildcard hosts (they are not deployed).
 | `client.Connections` | stored cloud credentials (aws/gcp/azure/r2/github), flat credential wire format |
 | `client.Keys` | API key management (admin role; clear-text token shown exactly once) |
 | `client.Resources` | discover storages, container repositories, VM pools across connections |
+| `client.AgentSessions` | interactive agent sessions (pi on a VM): create/get/list/stop/delete, SendMessage, History, Usage/Metrics/Logs |
 
 ## Errors
 

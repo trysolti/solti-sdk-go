@@ -24,12 +24,13 @@ const (
 //
 // Resource namespaces hang off the client:
 //
-//	client.Jobs        job submission, polling, cancellation
-//	client.Workflows   DAG workflows
-//	client.Cronjobs    periodic job definitions
-//	client.Connections stored cloud credentials
-//	client.Keys        API key management (admin role)
-//	client.Resources   storage/repository/VM-pool discovery
+//	client.Jobs          job submission, polling, cancellation
+//	client.Workflows     DAG workflows
+//	client.Cronjobs      periodic job definitions
+//	client.Connections   stored cloud credentials
+//	client.Keys          API key management (admin role)
+//	client.Resources     storage/repository/VM-pool discovery
+//	client.AgentSessions interactive agent sessions (change 134)
 type Client struct {
 	apiKey    string
 	apiURL    string
@@ -38,12 +39,13 @@ type Client struct {
 	maxRetry  int
 	http      *http.Client
 
-	Jobs        *JobsResource
-	Workflows   *WorkflowsResource
-	Cronjobs    *CronjobsResource
-	Connections *ConnectionsResource
-	Keys        *KeysResource
-	Resources   *ResourcesResource
+	Jobs          *JobsResource
+	Workflows     *WorkflowsResource
+	Cronjobs      *CronjobsResource
+	Connections   *ConnectionsResource
+	Keys          *KeysResource
+	Resources     *ResourcesResource
+	AgentSessions *AgentSessionsResource
 }
 
 // Option configures a [Client].
@@ -174,6 +176,7 @@ func NewClient(opts ...Option) (*Client, error) {
 	client.Connections = &ConnectionsResource{client: client}
 	client.Keys = &KeysResource{client: client}
 	client.Resources = &ResourcesResource{client: client}
+	client.AgentSessions = &AgentSessionsResource{client: client}
 	return client, nil
 }
 

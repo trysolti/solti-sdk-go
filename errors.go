@@ -146,15 +146,28 @@ func parseRetryAfter(value string) time.Duration {
 
 // extractErrorMessage pulls a human-readable message from an error body,
 // trying the JSON keys message, error, detail, code (first string value
-// wins); falls back to raw text, then to a generic message. Matches the
+// wins); the agent-sessions envelope {"error": {"code", "message"}} (api
+// OpenAPI 0.7.0 Error schema, change 134) extracts its nested message/code.
+// Falls back to raw text, then to a generic message. Matches the
 // Python/TS extraction order.
 func extractErrorMessage(status int, payload []byte) string {
 	var body map[string]any
 	if err := json.Unmarshal(payload, &body); err == nil {
 		for _, key := range []string{"message", "error", "detail", "code"} {
-			if value, ok := body[key]; ok {
-				if s, ok := value.(string); ok && s != "" {
-					return s
+			value, ok := body[key]
+			if !ok {
+				continue
+			}
+			if s, ok := value.(string); ok && s != "" {
+				return s
+			}
+			if key == "error" {
+				if nested, ok := value.(map[string]any); ok {
+					for _, nestedKey := range []string{"message", "code"} {
+						if s, ok := nested[nestedKey].(string); ok && s != "" {
+							return s
+						}
+					}
 				}
 			}
 		}

@@ -1,7 +1,7 @@
 // Package solti provides a Go client for the Solti Platform API
 // (https://api.solti.run/1). It covers workload (job) submission and
 // lifecycle polling, DAG workflows, cronjobs, cloud connections, API key
-// management, and resource discovery.
+// management, resource discovery, and interactive agent sessions.
 //
 // Wire parity: mirrors the Python (`solti-sdk`) and TypeScript (`@solti/sdk`)
 // clients — API-key auth via the `X-Solti-API-Key` header, project selection

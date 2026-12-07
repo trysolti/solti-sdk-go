@@ -25,6 +25,17 @@ const (
 	WorkflowCancelled = "cancelled"
 )
 
+// Agent session lifecycle (api `AgentSession.status`, change 134 — strictly
+// monotonic).
+const (
+	SessionCreating    = "creating"
+	SessionStarting    = "starting"
+	SessionReady       = "ready"
+	SessionTerminating = "terminating"
+	SessionTerminated  = "terminated"
+	SessionFailed      = "failed"
+)
+
 // Connection types accepted by Connections.Create.
 const (
 	ConnectionAWS    = "aws"
