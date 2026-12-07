@@ -21,7 +21,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/trysolti/solti-sdk-go/solti"
+	"github.com/trysolti/solti-sdk-go"
 )
 
 func main() {
